@@ -1,6 +1,6 @@
 <?php
     $host = 'localhost';
-    $dbname = 'toko_kelontong_db';
+    $dbname = 'management_restoran_db';
     $username = 'root';
     $password = '';
 

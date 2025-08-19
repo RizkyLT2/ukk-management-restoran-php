@@ -4,10 +4,10 @@
     <div class="card p-4">
         <div class="row mb-3">
             <div class="col-md-6">
-                <h2>Tambah Data Barang</h2>
+                <h2>Tambah Data Menu</h2>
             </div>
             <div class="col-md-6 text-end">
-                <a href="/pages/barang/" class="btn btn-secondary btn-sm">Kembali</a>
+                <a href="/pages/menu/" class="btn btn-secondary btn-sm">Kembali</a>
             </div>
         </div>
 
@@ -15,16 +15,19 @@
             <div class="col-md-12">
                 <form action="" method="post">
                     <div class="mb-3">
-                        <label for="nama_barang" class="form-label">Nama Barang</label>
-                        <input type="text" name="nama_barang" class="form-control" id="nama_barang" placeholder="Masukkan Nama Barang">
+                        <label for="nama_menu" class="form-label">Nama Menu</label>
+                        <input type="text" name="nama_menu" class="form-control" id="nama_menu" placeholder="Masukkan Nama Menu">
                     </div>
                     <div class="mb-3">
                         <label for="harga" class="form-label">Harga</label>
                         <input type="number" name="harga" class="form-control" id="harga" placeholder="Masukkan Harga barang">
                     </div>
                     <div class="mb-3">
-                        <label for="stok" class="form-label">Stok</label>
-                        <input type="number" name="stok" class="form-control" id="stok">
+                        <label for="kategori" class="form-label">Kategori</label>
+                        <select name="kategori" id="kategori">
+                            <option value="makanan">Makanan</option>
+                            <option value="minuman">Minuman</option>
+                        </select>
                     </div>
                     <div class="mb-3">
                         <button type="submit" class="btn btn-primary">Simpan</button>
@@ -41,19 +44,19 @@
 
             date_default_timezone_set('Asia/Jakarta');
 
-            $barang = $_POST['nama_barang'];
+            $nama_menu = $_POST['nama_menu'];
             $harga = $_POST['harga'];
-            $stok = $_POST['stok'];
+            $kategori = $_POST['kategori'];
 
-            $sql = "INSERT INTO barang (nama_barang, harga, stok) VALUES (:nama_barang, :harga, :stok)";
+            $sql = "INSERT INTO menu (nama_menu, harga, kategori) VALUES (:nama_menu, :harga, :kategori)";
             $stmt = $pdo->prepare($sql);
             
-            $stmt->bindParam(':nama_barang', $barang);
+            $stmt->bindParam(':nama_menu', $nama_menu);
             $stmt->bindParam(':harga', $harga);
-            $stmt->bindParam(':stok', $stok);
+            $stmt->bindParam(':kategori', $kategori);
             
             if ($stmt->execute()) {
-                echo "<script>alert('Data berhasil ditambah!'); window.location.replace('/pages/barang/index.php');</script>";
+                echo "<script>alert('Data berhasil ditambah!'); window.location.replace('/pages/menu/index.php');</script>";
             } else {
                 echo "Failed to create user.";
             }

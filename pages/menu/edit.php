@@ -3,9 +3,9 @@
 
     <?php
         
-        if (isset($_GET['id_barang'])) {
-            $id_barang = $_GET['id_barang'];
-            $query = "SELECT * FROM barang where id_barang = " . $id_barang . " limit 1";
+        if (isset($_GET['id_menu'])) {
+            $id_menu = $_GET['id_menu'];
+            $query = "SELECT * FROM menu where id_menu = " . $id_menu . " limit 1";
             $stmt = $pdo->query($query);
             $data = $stmt->fetch(PDO::FETCH_ASSOC);
             
@@ -16,10 +16,10 @@
         <!-- baris judul halaman dan tombol tambah -->
         <div class="row align-items-center">
             <div class="col">
-                <h1>Edit Data Barang</h1>
+                <h1>Edit Data Menu</h1>
             </div>
             <div class="col text-end">
-                <a href="/pages/barang/" class="btn btn-sm btn-outline-secondary"> 
+                <a href="/pages/menu/" class="btn btn-sm btn-outline-secondary"> 
                     Kembali
                 </a>
             </div>
@@ -29,16 +29,19 @@
             <div class="col">
                 <form action="" method="post">
                     <div class="mb-3">
-                        <label for="nama_barang" class="form-label">Nama Barang</label>
-                        <input type="text" name="nama_barang" value="<?= $data['nama_barang'] ?>" class="form-control" id="nama_barang">
+                        <label for="nama_menu" class="form-label">Nama Menu</label>
+                        <input type="text" name="nama_menu" value="<?= $data['nama_menu'] ?>" class="form-control" id="nama_menu">
                     </div>
                     <div class="mb-3">
                         <label for="harga" class="form-label">Harga</label>
                         <input type="number" name="harga" value="<?= $data['harga'] ?>" class="form-control" id="harga">
                     </div>
                     <div class="mb-3">
-                        <label for="stok" class="form-label">Stok</label>
-                        <input type="number" name="stok" class="form-control">
+                        <label for="kategori" class="form-label">Kategori</label>
+                        <select name="kategori" id="kategori">
+                            <option value="makanan">Makanan</option>
+                            <option value="minuman">Minuman</option>
+                        </select>
                     </div>
                     <div>
                         <button type="submit" class="btn btn-primary btn-sm">Update</button>
@@ -49,22 +52,23 @@
                 <?php 
                     
                     if ($_SERVER["REQUEST_METHOD"] == "POST") {
-                        $nama_barang = $_POST['nama_barang'];
+                        $nama_menu = $_POST['nama_menu'];
                         $harga = $_POST['harga'];
-                        $stok = $_POST['stok'];                        
+                        $kategori = $_POST['kategori'];                        
 
-                        $query = "UPDATE barang SET nama_barang = :nama_barang, harga = :harga";
+                        $query = "UPDATE menu SET nama_menu = :nama_menu, harga = :harga, kategori = :kategori";
 
-                        $query .= " WHERE id_barang = :id_barang";
+                        $query .= " WHERE id_menu = :id_menu";
                         
                         $stmt = $pdo->prepare($query);
                         
-                        $stmt->bindParam(':id_barang', $id_barang);
-                        $stmt->bindParam(':nama_barang', $nama_barang);
+                        $stmt->bindParam(':id_menu', $id_menu);
+                        $stmt->bindParam(':nama_menu', $nama_menu);
                         $stmt->bindParam(':harga', $harga);
+                        $stmt->bindParam(':kategori', $kategori);
                         
                         if ($stmt->execute()) {
-                            echo "<script>alert('Data berhasil diubah!'); window.location.replace('/pages/barang/index.php');</script>";
+                            echo "<script>alert('Data berhasil diubah!'); window.location.replace('/pages/menu/index.php');</script>";
                         } else {
                             echo "<script>alert('Data tidal berhasil ditambah!');</script>";
                         }

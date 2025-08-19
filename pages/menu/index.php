@@ -5,7 +5,7 @@
 
     
 
-        $query = "SELECT * FROM barang";
+        $query = "SELECT * FROM menu";
         $stmt = $pdo->query($query);
         $datas = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -15,11 +15,11 @@
         <!-- baris judul halaman dan tombol tambah -->
         <div class="row align-items-center">
             <div class="col">
-                <h1>List Data Barang</h1>
+                <h1>List Data Menu</h1>
             </div>
             <div class="col text-end">
-                <a href="/pages/barang/create.php" class="btn btn-outline-primary"> 
-                    Tambah Data Barang
+                <a href="/pages/menu/create.php" class="btn btn-outline-primary"> 
+                    Tambah Data Menu
                 </a>
             </div>
         </div>
@@ -30,9 +30,9 @@
                     <thead>
                         <tr>
                             <th>No.</th>
-                            <th>Nama barang</th>
+                            <th>Nama Menu</th>
                             <th>Harga</th>
-                            <th>Stok</th>
+                            <th>Kategori</th>
                             <th class="text-center">Aksi</th>
                         </tr>
                     </thead>
@@ -44,17 +44,17 @@
                                 <?= $key + 1 ?>
                             </td>
                             <td>
-                                <?= $data['nama_barang'] ?>
+                                <?= $data['nama_menu'] ?>
                             </td>
                             <td>
                                 <?= $data['harga'] ?>
                             </td>
                             <td>
-                                <?= $data['stok'] ?>
+                                <?= $data['kategori'] ?>
                             </td>
                             <td class="text-center">
-                                <a href="/pages/barang/edit.php?id_barang=<?= $data['id_barang'] ?>" class="btn btn-sm btn-outline-warning">Ubah</a>
-                                <a href="/pages/barang/delete.php?id_barang=<?= $data['id_barang'] ?>" class="btn btn-sm btn-outline-danger">Hapus</a>
+                                <a href="/pages/menu/edit.php?id_menu=<?= $data['id_menu'] ?>" class="btn btn-sm btn-outline-warning">Ubah</a>
+                                <a href="/pages/menu/delete.php?id_menu=<?= $data['id_menu'] ?>" class="btn btn-sm btn-outline-danger">Hapus</a>
                             </td>
                         </tr>
                         <?php endforeach; ?>

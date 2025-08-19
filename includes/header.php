@@ -46,20 +46,20 @@
         </li>
         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Barang
+            Menu
           </a>
           <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="/pages/barang">List Barang</a></li>
-            <li><a class="dropdown-item" href="/pages/barang/create.php">Tambah Barang</a></li>
+            <li><a class="dropdown-item" href="/pages/menu">List Menu</a></li>
+            <li><a class="dropdown-item" href="/pages/menu/create.php">Tambah Menu</a></li>
           </ul>
         </li>
         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Transaksi
+            Pesanan
           </a>
           <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="/pages/transaksi">List Transaksi</a></li>
-            <li><a class="dropdown-item" href="/pages/transaksi/create.php">Tambah Transaksi</a></li>
+            <li><a class="dropdown-item" href="/pages/pesanan">List Pesanan</a></li>
+            <li><a class="dropdown-item" href="/pages/pesanan/create.php">Tambah Pesanan</a></li>
           </ul>
         </li>
         <li class="nav-item dropdown">
